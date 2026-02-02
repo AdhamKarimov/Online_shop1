@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirish</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1d4ed8);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .box {
+            background: rgba(0, 0, 0, 0.55);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            margin: 0 0 20px 0;
+            font-size: 26px;
+            letter-spacing: 1px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            background: #22c55e;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .link {
+            margin-top: 15px;
+            display: block;
+            color: #93c5fd;
+            text-decoration: none;
+        }
+
+        .link:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Kirish</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Username / Email / Phone" required>
+            <input type="password" name="password" placeholder="Password" required>
+            {% if error %}
+            <p style="color: red">{{error}}</p>
+            {% endif %}
+            <button type="submit">Kirish</button>
+        </form>
+        <a class="link" href="/register/">Roʻyxatdan oʻtish</a>
+    </div>
+</body>
+</html>
